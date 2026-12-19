@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Library QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>QR Code Generator</h1>
+      <p>Ubah link menjadi QR Code custom yang siap diunduh sebagai PNG.</p>
+    </header>
+
+    <div class="grid">
+      <!-- Panel Kontrol -->
+      <section class="card">
+        <div class="form-group">
+          <label for="urlInput">Link / URL Tujuan</label>
+          <input
+            type="url"
+            id="urlInput"
+            placeholder="https://contoh.com"
+            autocomplete="off"
+          >
+          <small id="errorMsg" class="error-msg" role="alert"></small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fgColor">Warna QR</label>
+            <div class="color-picker">
+              <input type="color" id="fgColor" value="#0f172a">
+              <span id="fgColorLabel">#0f172a</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bgColor">Warna Latar</label>
+            <div class="color-picker">
+              <input type="color" id="bgColor" value="#ffffff">
+              <span id="bgColorLabel">#ffffff</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="qrSize">Ukuran: <strong id="sizeLabel">256px</strong></label>
+            <input type="range" id="qrSize" min="160" max="512" step="32" value="256">
+          </div>
+
+          <div class="form-group">
+            <label for="ecLevel">Koreksi Error</label>
+            <select id="ecLevel">
+              <option value="L">L (7% - Ringan)</option>
+              <option value="M">M (15% - Standar)</option>
+              <option value="Q">Q (25% - Tinggi)</option>
+              <option value="H" selected>H (30% - Logo)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="logoInput">Logo Tengah (Opsional)</label>
+          <div class="file-row">
+            <input type="file" id="logoInput" accept="image/png, image/jpeg, image/webp, image/svg+xml">
+            <button type="button" id="clearLogoBtn" class="btn btn-ghost hidden">Hapus Logo</button>
+          </div>
+          <small class="hint">Disarankan gunakan level koreksi error <strong>H</strong> jika memakai logo.</small>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="generateBtn" class="btn btn-primary">Generate QR Code</button>
+          <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+        </div>
+      </section>
+
+      <!-- Panel Pratinjau -->
+      <section class="card preview-card">
+        <h2>Pratinjau</h2>
+
+        <div id="previewBox" class="preview-box">
+          <p id="emptyState" class="empty-state">
+            Masukkan link lalu klik <strong>Generate QR Code</strong> untuk melihat hasilnya di sini.
+          </p>
+          <canvas id="finalCanvas" class="hidden" aria-label="Pratinjau QR Code"></canvas>
+          <div id="hiddenQrContainer" class="sr-only" aria-hidden="true"></div>
+        </div>
+
+        <div class="actions preview-actions">
+          <button type="button" id="downloadBtn" class="btn btn-primary" disabled>Download PNG</button>
+          <button type="button" id="copyBtn" class="btn btn-secondary" disabled>Salin Gambar</button>
+        </div>
+
+        <p id="statusMsg" class="status-msg" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
